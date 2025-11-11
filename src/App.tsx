@@ -1,4 +1,4 @@
-import { Tags } from './components/ui/tags/Tags'
+import { Tags } from './components/Tags'
 
 export const App = () => {
     return (
