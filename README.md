@@ -1,73 +1,88 @@
-# React + TypeScript + Vite
+# Tags Component
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **reusable tag component** built with **React + TypeScript**, designed to be lightweight, customizable, and completely independent from CSS frameworks like Tailwind or Bootstrap.  
 
-Currently, two official plugins are available:
+Perfect for displaying categories, statuses, or label-like info in your React projects.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- Fully written in **TypeScript** (strongly typed).  
+- Highly customizable — color, size, shape, and text style.  
+- Automatically converts **HEX to RGBA** for opacity backgrounds.  
+- No external dependencies (just React).  
+- Easily reusable in any project.  
 
-## Expanding the ESLint configuration
+## Basic Usage
+```tsx
+import { Tags } from "./Tags"
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+export default function App() {
+  return (
+    <div style={{ display: "flex", gap: 10 }}>
+      <Tags color="#78cc74" text="Healthy" />
+      <Tags color="#f97316" text="Spicy" size="lg" uppercase />
+      <Tags color="#3b82f6" text="New" rounded={false} />
+    </div>
+  )
+}
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Props
+| Prop        | Type                   | Description                                                     | Default      |
+| ----------- | ---------------------- | --------------------------------------------------------------- | ------------ |
+| `color`     | `string`               | Base color in HEX format. Used for text and background opacity. | — (required) |
+| `text`      | `string`               | The text displayed on the tag.                                  | — (required) |
+| `size`      | `'sm' \| 'md' \| 'lg'` | Controls the overall tag size.                                  | `'md'`       |
+| `uppercase` | `boolean`              | Converts the text to uppercase.                                 | `false`      |
+| `rounded`   | `boolean`              | Defines if corners are rounded.                                 | `true`       |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```tsx
+<Tags color="#ef4444" text="Important" />
+<Tags color="#10b981" text="Approved" size="lg" uppercase />
+<Tags color="#3b82f6" text="New" rounded={false} />
+<Tags color="#f59e0b" text="Warning" size="sm" />
 ```
+
+# Visual Example
+```tsx
+<Tags color="#ef4444" text="Important" />
+<Tags color="#10b981" text="Approved" size="lg" uppercase />
+<Tags color="#3b82f6" text="New" rounded={false} />
+<Tags color="#f59e0b" text="Warning" size="sm" />
+```
+
+## Internal Logic
+The component converts a HEX color into RGBA to create soft background opacity:
+```tsx
+function colorHEX({ hex, alpha = 1 }: { hex: string; alpha: number }): string {
+  hex = hex.replace("#", "")
+  if (hex.length === 3) hex = hex.split("").map(c => c + c).join("")
+  const r = parseInt(hex.substring(0, 2), 16)
+  const g = parseInt(hex.substring(2, 4), 16)
+  const b = parseInt(hex.substring(4, 6), 16)
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}
+```
+
+The tag design includes a colored background and a circular indicator of the same color.
+
+## Use Cases
+
+1. Recipe categories: ``Spicy``, ``Vegan``, ``Dessert``, ``Healthy``.
+2. Task status indicators: ``Completed``, ``Pending``, ``Urgent``.
+3. Modern UI elements such as filter chips or status badges.
+
+## Folder Structure
+```
+TagsComponent
+ ┣ Tags.tsx
+ ┣ README.md
+ ┗ package.json
+```
+
+## Author
+
+Freddy Rodríguez,
+**GitHub:** freddyrdev

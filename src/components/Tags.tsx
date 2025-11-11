@@ -1,6 +1,6 @@
 interface TagsProps {
-    color: string,              // color de las letras
-    text: string,               // Texto requerido
+    color: string,
+    text: string,
     size?: 'sm' | 'md' | 'lg',
     uppercase?: boolean,
     rounded?: boolean,
